@@ -164,9 +164,7 @@ button {
 .about,
 .tech,
 .certifications,
-.contact,
-.footer,
-.toast {
+.footer {
   position: relative;
   z-index: 1;
 }
@@ -435,11 +433,6 @@ button {
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-2px);
-}
-
-.btn-full {
-  width: 100%;
-  justify-content: center;
 }
 
 .linkedin-icon {
@@ -925,142 +918,6 @@ button {
 }
 
 /* ============================================================
-   Contact Section
-   ============================================================ */
-.contact {
-  padding: 120px 0;
-  background: transparent;
-  position: relative;
-}
-
-.contact::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border), transparent);
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 60px;
-  align-items: start;
-}
-
-.contact-info p {
-  color: var(--text-secondary);
-  font-size: 1.05rem;
-  line-height: 1.85;
-  margin-bottom: 30px;
-}
-
-.contact-links {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  transition: color var(--transition);
-  padding: 12px 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: rgba(30, 41, 59, 0.75);
-}
-
-.contact-link:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-glow);
-}
-
-/* Contact Form */
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.form-group label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  letter-spacing: 0.03em;
-}
-
-.form-group input,
-.form-group textarea {
-  padding: 14px 18px;
-  font-size: 0.95rem;
-  font-family: var(--font-primary);
-  color: var(--text-primary);
-  background: rgba(30, 41, 59, 0.75);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-md);
-  outline: none;
-  transition: all var(--transition);
-  resize: vertical;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: var(--text-muted);
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
-  background: rgba(51, 65, 85, 0.85);
-}
-
-.form-check .check-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  cursor: pointer;
-  user-select: none;
-}
-
-.form-check input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
-
-.form-check input[type="checkbox"]:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.btn:disabled,
-.btn:disabled:hover {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-/* ============================================================
    Footer
    ============================================================ */
 .footer {
@@ -1101,84 +958,6 @@ button {
 
 .footer-links a:hover {
   color: var(--accent);
-}
-
-/* ============================================================
-   Toast
-   ============================================================ */
-.toast {
-  position: fixed;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%) translateY(100px);
-  z-index: 2000;
-  opacity: 0;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.toast.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.toast-content {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 28px;
-  background: rgba(30, 41, 59, 0.9);
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #22c55e;
-  transition: all var(--transition);
-}
-
-.toast-content.error {
-  border-color: rgba(239, 68, 68, 0.3);
-  color: #ef4444;
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.spinner {
-  animation: spin 1s linear infinite;
-  flex-shrink: 0;
-}
-
-.btn-label-sending,
-.btn-icon-spinner {
-  display: none;
-}
-
-.btn.is-sending .btn-label-send,
-.btn.is-sending .btn-icon-send {
-  display: none;
-}
-
-.btn.is-sending .btn-label-sending,
-.btn.is-sending .btn-icon-spinner {
-  display: inline-flex;
-}
-
-.toast-icon-error {
-  display: none;
-}
-
-.toast-content.error .toast-icon-check {
-  display: none;
-}
-
-.toast-content.error .toast-icon-error {
-  display: inline-block;
 }
 
 /* ============================================================
@@ -1237,15 +1016,9 @@ button {
     gap: 40px;
   }
 
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
   .about,
   .tech,
-  .certifications,
-  .contact {
+  .certifications {
     padding: 80px 0;
   }
 

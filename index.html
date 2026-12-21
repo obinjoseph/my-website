@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Obin Joseph - Data Engineer building robust data pipelines &amp; infrastructure. Portfolio showcasing tech stack, certifications, and contact." />
-  <title>Obin Joseph — Data Engineer</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; form-action https://docs.google.com; frame-src 'self' https://docs.google.com; object-src 'none'; base-uri 'self';" />
+  <meta name="description" content="Obin Joseph - Senior Data Engineer building robust data pipelines &amp; infrastructure. Portfolio showcasing tech stack and certifications." />
+  <title>Obin Joseph — Senior Data Engineer</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; object-src 'none'; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +29,7 @@
     @keyframes colorChange{0%,100%{opacity:0}50%{opacity:.3}}
     .landscape{position:fixed;bottom:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;background-image:url(icons/landscape-trees.png);background-size:1000px 250px;background-repeat:repeat-x;background-position:center bottom}
     .landscape::before{content:'';position:fixed;top:0;left:0;width:400px;height:250px;background-image:url(icons/landscape-hills.png);background-size:contain;background-repeat:no-repeat;background-position:top left;opacity:1;pointer-events:none}
-    .navbar,.mobile-menu,.hero,.about,.tech,.certifications,.contact,.footer,.toast{position:relative;z-index:1}
+    .navbar,.mobile-menu,.hero,.about,.tech,.certifications,.footer{position:relative;z-index:1}
     .navbar{position:fixed;top:0;left:0;right:0;z-index:900;padding:0 24px;transition:all var(--transition)}
     .navbar.scrolled{top:0;background:rgba(15,23,42,.7);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border-bottom:1px solid var(--border)}
     .nav-container{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}
@@ -104,12 +104,6 @@
     <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
     </symbol>
-    <symbol id="icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-    </symbol>
-    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
-    </symbol>
     <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="6 15 12 9 18 15"></polyline>
     </symbol>
@@ -129,7 +123,6 @@
         <li><a href="#about">About</a></li>
         <li><a href="#tech">Tech Stack</a></li>
         <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
         <span></span><span></span><span></span>
@@ -144,7 +137,6 @@
       <li><a href="#about">About</a></li>
       <li><a href="#tech">Tech Stack</a></li>
       <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 
@@ -158,14 +150,13 @@
       <h1 class="hero-name reveal">
         Obin<br />Joseph<span class="dot">.</span>
       </h1>
-      <p class="hero-title reveal">Data Engineer</p>
+      <p class="hero-title reveal">Senior Data Engineer</p>
       <p class="hero-subtitle reveal">
         Building robust data pipelines & infrastructure at
         <strong>tombola</strong>, Sunderland, UK.
       </p>
       <div class="hero-cta reveal">
-        <a href="#contact" class="btn btn-primary">Get in Touch</a>
-        <a href="https://www.linkedin.com/in/obinjoseph/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        <a href="https://www.linkedin.com/in/obinjoseph/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           <svg class="linkedin-icon" width="18" height="18"><use href="#icon-linkedin"/></svg>
           LinkedIn
         </a>
@@ -189,7 +180,7 @@
       <div class="about-grid">
         <div class="about-text reveal">
           <p>
-            I'm a Data Engineer located in Newcastle, UK.
+            I'm a Senior Data Engineer located in Newcastle, UK.
             With over <span id="yearsExperienceInline"></span> years of experience,
             I've been primarily focused on building large ETL/ELT pipelines and
             developing data solutions for various clients and industries.
@@ -494,61 +485,6 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Contact</span>
-        <h2 class="section-title">Let's work<br />together<span class="dot">.</span></h2>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <p>
-            Have a question or want to collaborate? Drop me a message and I'll
-            get back to you as soon as possible.
-          </p>
-          <div class="contact-links">
-            <a href="https://www.linkedin.com/in/obinjoseph/" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <svg width="20" height="20"><use href="#icon-linkedin"/></svg>
-              LinkedIn Profile
-            </a>
-          </div>
-        </div>
-        <form class="contact-form reveal" id="contactForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdlxCetZ5-z-NsdlvtzaLJgvEDQdU5SqNJr3f-CBqK2w4EPpQ/formResponse" method="POST" target="hidden_iframe">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="entry.531428054" placeholder="John Doe" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="entry.1561739528" placeholder="john@example.com" required />
-          </div>
-          <div class="form-group">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="entry.165375762" placeholder="What's this about?" required />
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="entry.641136614" rows="5" placeholder="Your message..." required></textarea>
-          </div>
-          <div class="form-group form-check">
-            <label class="check-label" for="notRobot">
-              <input type="checkbox" id="notRobot" />
-              I am not a robot
-            </label>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full" disabled>
-            <span class="btn-label-send">Send Message</span>
-            <span class="btn-label-sending" aria-hidden="true">Sending...</span>
-            <svg class="btn-icon-send" width="20" height="20"><use href="#icon-send"/></svg>
-            <svg class="btn-icon-spinner spinner" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-dasharray="30 60"/></svg>
-          </button>
-        </form>
-        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" sandbox="allow-forms"></iframe>
-      </div>
-    </div>
-  </section>
-
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
@@ -563,15 +499,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Toast notification -->
-  <div class="toast" id="toast">
-    <div class="toast-content">
-      <svg class="toast-icon toast-icon-check" width="22" height="22" aria-hidden="true"><use href="#icon-check"/></svg>
-      <svg class="toast-icon toast-icon-error" width="22" height="22" aria-hidden="true"><use href="#icon-external"/></svg>
-      <span class="toast-message">Message sent successfully!</span>
-    </div>
-  </div>
 
   <script src="script.js" defer></script>
 </body>
