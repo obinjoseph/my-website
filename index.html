@@ -3,503 +3,499 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Obin Joseph - Senior Data Engineer building robust data pipelines &amp; infrastructure. Portfolio showcasing tech stack and certifications." />
   <title>Obin Joseph — Senior Data Engineer</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; object-src 'none'; base-uri 'self';" />
+  <meta name="description" content="Obin Joseph is a Senior Data Engineer in Newcastle, UK building high-throughput data pipelines and warehouse infrastructure at tombola (Flutter UKI)." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#050814" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" integrity="sha384-DjehTlU5SubGD1zUGe78SkwLgw+q2y9DXnmy3EaDbXA9nvFMPW3LP5verNrWr9rW" crossorigin="anonymous" />
 
-  <!-- Critical above-the-fold CSS inlined to eliminate render-blocking -->
-  <style>
-    :root{--bg-primary:#0f172a;--bg-secondary:#1e293b;--bg-card:#1e293b;--bg-card-hover:#334155;--text-primary:#f8fafc;--text-secondary:#94a3b8;--text-muted:#8b9ab3;--accent:#2dd4bf;--accent-hover:#5eead4;--accent-glow:rgba(45,212,191,.15);--gradient-1:linear-gradient(135deg,#0d9488 0%,#14b8a6 50%,#2dd4bf 100%);--gradient-2:linear-gradient(135deg,#14b8a6 0%,#06b6d4 100%);--border:#334155;--border-light:#475569;--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--radius-xl:28px;--shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);--shadow-lg:0 8px 30px rgba(0,0,0,.5);--shadow-glow:0 0 40px rgba(45,212,191,.15);--font-primary:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;--font-display:'Space Grotesk','Inter',sans-serif;--transition:0.3s cubic-bezier(.4,0,.2,1);--transition-slow:0.6s cubic-bezier(.4,0,.2,1)}
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:80px;font-size:16px}
-    body{font-family:var(--font-primary);background:linear-gradient(to bottom,#020617 0%,#0f172a 40%,#134e4a 70%,#1e293b 100%);background-attachment:scroll;color:var(--text-primary);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;cursor:default}
-    a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
-    button{cursor:pointer;font-family:inherit}
-    .container{max-width:1100px;margin:0 auto;padding:0 24px}
-    .dot{color:var(--accent)}
-    #canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;will-change:transform;opacity:0}
-    .filter{width:100%;height:100%;position:fixed;top:0;left:0;z-index:0;background:#fff;animation:colorChange 3s ease-in-out infinite;animation-fill-mode:both;mix-blend-mode:overlay;pointer-events:none;will-change:opacity}
-    @keyframes colorChange{0%,100%{opacity:0}50%{opacity:.3}}
-    .landscape{position:fixed;bottom:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;background-image:url(icons/landscape-trees.png);background-size:1000px 250px;background-repeat:repeat-x;background-position:center bottom}
-    .landscape::before{content:'';position:fixed;top:0;left:0;width:400px;height:250px;background-image:url(icons/landscape-hills.png);background-size:contain;background-repeat:no-repeat;background-position:top left;opacity:1;pointer-events:none}
-    .navbar,.mobile-menu,.hero,.about,.tech,.certifications,.footer{position:relative;z-index:1}
-    .navbar{position:fixed;top:0;left:0;right:0;z-index:900;padding:0 24px;transition:all var(--transition)}
-    .navbar.scrolled{top:0;background:rgba(15,23,42,.7);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border-bottom:1px solid var(--border)}
-    .nav-container{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}
-    .nav-logo{font-family:var(--font-display);font-size:1.6rem;font-weight:700;letter-spacing:-.02em;transition:opacity var(--transition)}
-    .nav-links{list-style:none;display:flex;gap:36px}
-    .nav-links a{font-size:.9rem;font-weight:500;color:var(--text-secondary);transition:color var(--transition);position:relative}
-    .nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
-    .nav-toggle span{width:24px;height:2px;background:var(--text-primary);border-radius:2px;transition:all var(--transition)}
-    .mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:850;background:rgba(15,23,42,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);align-items:center;justify-content:center}
-    .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:120px 24px 80px;overflow:hidden}
-    .hero-content{max-width:720px;text-align:center;position:relative;z-index:1}
-    .hero-greeting{display:inline-flex;align-items:center;gap:12px;font-size:.95rem;font-weight:500;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
-    .greeting-line{width:40px;height:2px;background:var(--accent);border-radius:1px}
-    .hero-name{font-family:var(--font-display);font-size:clamp(3.5rem,10vw,7rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:20px;background:linear-gradient(135deg,#fff 0%,#a1a1aa 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .hero-title{font-family:var(--font-display);font-size:clamp(1.2rem,3vw,1.6rem);font-weight:600;color:var(--accent);margin-bottom:16px;letter-spacing:.02em}
-    .hero-subtitle{font-size:1.1rem;color:var(--text-secondary);max-width:500px;margin:0 auto 40px;line-height:1.8}
-    .hero-subtitle strong{color:var(--text-primary);font-weight:600}
-    .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;font-size:.95rem;font-weight:600;border-radius:var(--radius-xl);border:none;transition:all var(--transition);letter-spacing:.01em}
-    .btn-primary{background:var(--gradient-1);color:#fff;box-shadow:var(--shadow-glow)}
-    .btn-outline{background:transparent;color:var(--text-primary);border:1.5px solid var(--border-light)}
-    .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
-    .reveal.visible{opacity:1;transform:translateY(0)}
-  </style>
-
-  <!-- Full stylesheet loaded non-blocking (below-fold styles) -->
-  <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="style.css" /></noscript>
-
-  <!-- Devicon loaded non-blocking (only used in tech section, below the fold) -->
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" as="style" integrity="sha384-DjehTlU5SubGD1zUGe78SkwLgw+q2y9DXnmy3EaDbXA9nvFMPW3LP5verNrWr9rW" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" integrity="sha384-DjehTlU5SubGD1zUGe78SkwLgw+q2y9DXnmy3EaDbXA9nvFMPW3LP5verNrWr9rW" crossorigin="anonymous" /></noscript>
-  <!-- Preload Devicon font file to reduce delay; crossorigin required for cross-origin font preloads -->
-  <link rel="preload"
-        href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/fonts/devicon.woff2"
-        as="font"
-        type="font/woff2"
-        crossorigin="anonymous" />
+  <link rel="stylesheet" href="style.css" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-  <link id="favicon" rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script>
-    (function () {
-      var c = document.createElement("canvas");
-      c.width = 64; c.height = 64;
-      var x = c.getContext("2d");
-      // Slate rounded background
-      x.fillStyle = "#0f172a";
-      x.beginPath();
-      x.roundRect(0, 0, 64, 64, 14);
-      x.fill();
-      // Teal accent dot
-      x.fillStyle = "#2dd4bf";
-      x.beginPath();
-      x.arc(56, 52, 5, 0, 2 * Math.PI);
-      x.fill();
-      // "OJ" text
-      x.fillStyle = "#ffffff";
-      x.font = "bold 30px 'Space Grotesk', Arial, sans-serif";
-      x.textAlign = "center";
-      x.textBaseline = "middle";
-      x.fillText("OJ", 30, 32);
-      document.getElementById("favicon").href = c.toDataURL("image/png");
-    })();
-  </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
-  <!-- SVG Sprite -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- SVG Icon Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
     <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
     </symbol>
     <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      <polyline points="15 3 21 3 21 9" />
+      <line x1="10" y1="14" x2="21" y2="3" />
     </symbol>
-    <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="6 15 12 9 18 15"></polyline>
+    <symbol id="icon-play" viewBox="0 0 24 24" fill="currentColor">
+      <polygon points="7 5 19 12 7 19 7 5" />
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+      <rect x="6" y="5" width="4" height="14" rx="1" />
+      <rect x="14" y="5" width="4" height="14" rx="1" />
+    </symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5" />
+    </symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <polyline points="19 12 12 19 5 12" />
     </symbol>
   </svg>
 
-  <!-- Animated Background -->
-  <div class="landscape"></div>
-  <div class="filter"></div>
-  <canvas id="canvas" aria-hidden="true" role="presentation"></canvas>
+  <!-- Full-viewport Physarum simulation canvas -->
+  <canvas id="physarum-canvas" aria-hidden="true"></canvas>
 
-  <!-- Navigation -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#" class="nav-logo">OJ<span class="dot">.</span></a>
-      <ul class="nav-links">
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" id="navLogo">OJ<span class="accent-dot">.</span></a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#tech">Tech Stack</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          href="https://www.linkedin.com/in/obinjoseph/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-linkedin"
+          aria-label="Obin Joseph on LinkedIn"
+        >
+          <svg width="16" height="16"><use href="#icon-linkedin" /></svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#tech">Tech Stack</a></li>
         <li><a href="#certifications">Certifications</a></li>
+        <li>
+          <a href="https://www.linkedin.com/in/obinjoseph/" target="_blank" rel="noopener noreferrer" class="mobile-linkedin">
+            <svg width="18" height="18"><use href="#icon-linkedin" /></svg>
+            <span>LinkedIn</span>
+          </a>
+        </li>
       </ul>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#tech">Tech Stack</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-    </ul>
+    </nav>
   </div>
 
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="hero-greeting reveal">
-        <span class="greeting-line"></span>
-        <span>Hello, I'm</span>
-      </div>
-      <h1 class="hero-name reveal">
-        Obin<br />Joseph<span class="dot">.</span>
-      </h1>
-      <p class="hero-title reveal">Senior Data Engineer</p>
-      <p class="hero-subtitle reveal">
-        Building robust data pipelines & infrastructure at
-        <strong>tombola</strong>, Sunderland, UK.
-      </p>
-      <div class="hero-cta reveal">
-        <a href="https://www.linkedin.com/in/obinjoseph/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          <svg class="linkedin-icon" width="18" height="18"><use href="#icon-linkedin"/></svg>
-          LinkedIn
-        </a>
-      </div>
-    </div>
-    <div class="scroll-indicator">
-      <div class="mouse">
-        <div class="wheel"></div>
-      </div>
-      <span>Scroll down</span>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section class="about" id="about">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">About Me</span>
-        <h2 class="section-title">Turning raw data into<br />meaningful insights<span class="dot">.</span></h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>
-            I'm a Senior Data Engineer located in Newcastle, UK.
-            With over <span id="yearsExperienceInline"></span> years of experience,
-            I've been primarily focused on building large ETL/ELT pipelines and
-            developing data solutions for various clients and industries.
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-container">
+        <div class="glass-panel hero-card reveal">
+          <p class="eyebrow">Senior Data Engineer · Newcastle, UK</p>
+          <h1 class="hero-name">Obin Joseph<span class="accent-dot">.</span></h1>
+          <p class="hero-lead">
+            Building high-throughput data pipelines and warehouse infrastructure at
+            <strong>tombola</strong> (Flutter UKI), Sunderland.
           </p>
-          <p>
-            At the moment, I am employed at <strong>tombola</strong>, one of the leading online
-            Bingo companies in the UK and a part of the <strong>Flutter UKI</strong> group. My
-            everyday job is centered around creating and maintaining data infrastructure that can
-            handle heavy loads without breaking, and this has sparked my interest in the
-            <strong>performance and optimisation</strong> of the data warehouse. While trustworthy
-            flowing of data is essential, what really captivates me is making that happen
-            efficiently at scale.
-          </p>
-          <p>
-            I am the kind of person who likes to get in there and take a <strong>hands-on
-            approach</strong>, whether that means starting something new or performing a bit of
-            cleanup on existing pipelines. For me, it's about constructing things that are
-            <strong>functional and effective</strong> rather than just being good on paper.
-          </p>
+          <div class="hero-actions">
+            <a
+              href="https://www.linkedin.com/in/obinjoseph/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              id="heroLinkedinBtn"
+            >
+              <svg width="17" height="17"><use href="#icon-linkedin" /></svg>
+              <span>Connect on LinkedIn</span>
+            </a>
+            <a href="#tech" class="btn btn-ghost" id="heroStackBtn">
+              <span>View Tech Stack</span>
+              <svg width="16" height="16"><use href="#icon-arrow-down" /></svg>
+            </a>
+          </div>
         </div>
-        <div class="about-details reveal">
-          <div class="detail-card">
-            <div class="detail-icon">⏳</div>
-            <div class="detail-info">
-              <span class="detail-label">Experience</span>
-              <span class="detail-value"><span id="yearsExperience"></span>+ Years</span>
+        <p class="hero-hint">Click anywhere on open space to drop an attractor and steer the veins.</p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">01 / About</p>
+          <h2 class="section-title">Built to run under load<span class="accent-dot">.</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-panel about-copy reveal">
+            <p>
+              I'm a Senior Data Engineer based in Newcastle, UK. For over
+              <span id="yearsExperienceInline"></span> years, I've designed and run large-scale
+              ETL/ELT pipelines and data platforms across industries.
+            </p>
+            <p>
+              At <strong>tombola</strong> — one of the UK's leading online bingo companies and part
+              of <strong>Flutter UKI</strong> — I build infrastructure that holds up under heavy
+              traffic. My focus is <strong>warehouse performance and optimisation</strong>:
+              keeping data trustworthy, fast, and cost-efficient at scale.
+            </p>
+            <p>
+              I work <strong>hands-on</strong>, whether greenfield or untangling legacy pipelines.
+              Production systems that stay up beat architectures that only look good on paper.
+            </p>
+          </article>
+
+          <div class="stats-grid reveal">
+            <div class="glass-panel stat-card">
+              <span class="stat-label">Experience</span>
+              <span class="stat-value"><span id="yearsExperience"></span>+ Years</span>
+              <span class="stat-meta">Since Nov 2018</span>
             </div>
-          </div>
-          <div class="detail-card">
-            <div class="detail-icon">🧠</div>
-            <div class="detail-info">
-              <span class="detail-label">DISC Profile</span>
-              <span class="detail-value disc-badge">CS</span>
+            <div class="glass-panel stat-card">
+              <span class="stat-label">Company</span>
+              <span class="stat-value">tombola</span>
+              <span class="stat-meta">Flutter UKI · Sunderland</span>
             </div>
-          </div>
-          <div class="detail-card">
-            <div class="detail-icon">📍</div>
-            <div class="detail-info">
-              <span class="detail-label">Location</span>
-              <span class="detail-value">Newcastle, UK</span>
+            <div class="glass-panel stat-card">
+              <span class="stat-label">Location</span>
+              <span class="stat-value">Newcastle, UK</span>
+              <span class="stat-meta">North East England</span>
             </div>
-          </div>
-          <div class="detail-card">
-            <div class="detail-icon">🏢</div>
-            <div class="detail-info">
-              <span class="detail-label">Company</span>
-              <span class="detail-value">tombola</span>
+            <div class="glass-panel stat-card">
+              <span class="stat-label">DISC Profile</span>
+              <span class="stat-value stat-accent">CS</span>
+              <span class="stat-meta">Analytical · Steady</span>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Tech Stack Section -->
-  <section class="tech collapsible-section" id="tech" data-collapsible-section>
-    <div class="section-toggle-rail">
-      <div class="section-toggle-track">
-        <button
-          class="section-collapse-toggle"
-          type="button"
-          aria-controls="techStackContent"
-          aria-expanded="true"
-          aria-label="Collapse Tech Stack section"
-          title="Collapse Tech Stack section"
-          data-collapsible-toggle
-          data-target="techStackContent"
-          data-section-label="Tech Stack">
-          <svg class="section-collapse-icon" width="20" height="20"><use href="#icon-chevron"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Tech & Tools</span>
-        <h2 class="section-title">Tools I reach for <span class="section-title-emphasis">on the job</span><span class="dot">.</span></h2>
-        <p class="section-description">Pragmatic, not religious about any of it. The pipeline that ships and runs reliably beats the elegant one that doesn't.</p>
-      </div>
-      <div class="section-collapsible-content" id="techStackContent" data-collapsible-content>
-        <div class="section-collapsible-inner">
-          <div class="tech-category reveal">
-            <h3 class="tech-category-title">Languages</h3>
-            <div class="tech-grid">
-              <div class="tech-card">
-                <i class="devicon-python-plain colored"></i>
+    <!-- Tech Stack -->
+    <section id="tech" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">02 / Tech Stack</p>
+          <h2 class="section-title">Tools I reach for<span class="accent-dot">.</span></h2>
+          <p class="section-lead">
+            Pragmatic over dogmatic. The pipeline that ships and runs reliably beats the clever one
+            that doesn't.
+          </p>
+        </div>
+
+        <div class="tech-categories">
+          <div class="glass-panel category-card reveal">
+            <h3 class="category-title">Languages</h3>
+            <ul class="tool-list">
+              <li class="tool-chip">
+                <i class="devicon-python-plain colored" aria-hidden="true"></i>
                 <span>Python</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-apachespark-original colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-apachespark-original colored" aria-hidden="true"></i>
                 <span>PySpark</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-azuresqldatabase-plain colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-azuresqldatabase-plain colored" aria-hidden="true"></i>
                 <span>SQL</span>
-              </div>
-              <div class="tech-card">
-                <img src="icons/shell.svg" alt="Shell" class="tech-img-icon" loading="lazy" />
+              </li>
+              <li class="tool-chip">
+                <img src="icons/shell.svg" alt="" class="tool-svg" loading="lazy" />
                 <span>Shell</span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
 
-          <div class="tech-category reveal">
-            <h3 class="tech-category-title">Databases</h3>
-            <div class="tech-grid">
-              <div class="tech-card">
-                <i class="devicon-microsoftsqlserver-plain colored"></i>
+          <div class="glass-panel category-card reveal">
+            <h3 class="category-title">Databases</h3>
+            <ul class="tool-list">
+              <li class="tool-chip">
+                <i class="devicon-microsoftsqlserver-plain colored" aria-hidden="true"></i>
                 <span>MS SQL Server</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-mysql-plain colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-mysql-plain colored" aria-hidden="true"></i>
                 <span>MySQL</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-postgresql-plain colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-postgresql-plain colored" aria-hidden="true"></i>
                 <span>PostgreSQL</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-mongodb-plain colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-mongodb-plain colored" aria-hidden="true"></i>
                 <span>MongoDB</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-dynamodb-plain colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-dynamodb-plain colored" aria-hidden="true"></i>
                 <span>DynamoDB</span>
-              </div>
-              <div class="tech-card">
-                <img src="icons/redshift.svg" alt="AWS Redshift" class="tech-img-icon" loading="lazy" />
+              </li>
+              <li class="tool-chip">
+                <img src="icons/redshift.svg" alt="" class="tool-svg" loading="lazy" />
                 <span>AWS Redshift</span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
 
-          <div class="tech-category reveal">
-            <h3 class="tech-category-title">Infrastructure & DevOps</h3>
-            <div class="tech-grid">
-              <div class="tech-card">
-                <i class="devicon-apacheairflow-plain colored"></i>
+          <div class="glass-panel category-card reveal">
+            <h3 class="category-title">Infrastructure &amp; DevOps</h3>
+            <ul class="tool-list">
+              <li class="tool-chip">
+                <i class="devicon-apacheairflow-plain colored" aria-hidden="true"></i>
                 <span>Airflow</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-amazonwebservices-plain-wordmark colored" aria-hidden="true"></i>
                 <span>AWS</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-docker-plain colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-docker-plain colored" aria-hidden="true"></i>
                 <span>Docker</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-kubernetes-plain colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-kubernetes-plain colored" aria-hidden="true"></i>
                 <span>Kubernetes</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-github-original colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-github-original icon-light" aria-hidden="true"></i>
                 <span>GitHub</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-bitbucket-original colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-bitbucket-original colored" aria-hidden="true"></i>
                 <span>Bitbucket</span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
 
-          <div class="tech-category reveal">
-            <h3 class="tech-category-title">Data & Analytics</h3>
-            <div class="tech-grid">
-              <div class="tech-card">
-                <img src="icons/starburst.svg" alt="Starburst" class="tech-img-icon" loading="lazy" />
+          <div class="glass-panel category-card reveal">
+            <h3 class="category-title">Data &amp; Analytics</h3>
+            <ul class="tool-list">
+              <li class="tool-chip">
+                <img src="icons/starburst.svg" alt="" class="tool-svg" loading="lazy" />
                 <span>Starburst</span>
-              </div>
-              <div class="tech-card">
-                <img src="icons/bloomreach.svg" alt="Bloomreach" class="tech-img-icon" loading="lazy" />
+              </li>
+              <li class="tool-chip">
+                <img src="icons/bloomreach.svg" alt="" class="tool-svg" loading="lazy" />
                 <span>Bloomreach</span>
-              </div>
-              <div class="tech-card">
-                <img src="icons/dbt.svg" alt="dbt Core" class="tech-img-icon" loading="lazy" />
+              </li>
+              <li class="tool-chip">
+                <img src="icons/dbt.svg" alt="" class="tool-svg" loading="lazy" />
                 <span>dbt Core</span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
 
-          <div class="tech-category reveal">
-            <h3 class="tech-category-title">Frameworks & APIs</h3>
-            <div class="tech-grid">
-              <div class="tech-card">
-                <i class="devicon-flask-original colored"></i>
+          <div class="glass-panel category-card reveal">
+            <h3 class="category-title">Frameworks &amp; APIs</h3>
+            <ul class="tool-list">
+              <li class="tool-chip">
+                <i class="devicon-flask-original icon-light" aria-hidden="true"></i>
                 <span>Flask</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-fastapi-plain colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-fastapi-plain colored" aria-hidden="true"></i>
                 <span>FastAPI</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-graphql-plain colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-graphql-plain colored" aria-hidden="true"></i>
                 <span>GraphQL</span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
 
-          <div class="tech-category reveal">
-            <h3 class="tech-category-title">Design & Productivity</h3>
-            <div class="tech-grid">
-              <div class="tech-card">
-                <i class="devicon-figma-plain colored"></i>
+          <div class="glass-panel category-card reveal">
+            <h3 class="category-title">Design &amp; Productivity</h3>
+            <ul class="tool-list">
+              <li class="tool-chip">
+                <i class="devicon-figma-plain colored" aria-hidden="true"></i>
                 <span>Figma</span>
-              </div>
-              <div class="tech-card">
-                <i class="devicon-notion-plain colored"></i>
+              </li>
+              <li class="tool-chip">
+                <i class="devicon-notion-plain icon-light" aria-hidden="true"></i>
                 <span>Notion</span>
-              </div>
-              <div class="tech-card">
-                <img src="icons/drawio.svg" alt="Draw.io" class="tech-img-icon" loading="lazy" />
+              </li>
+              <li class="tool-chip">
+                <img src="icons/drawio.svg" alt="" class="tool-svg" loading="lazy" />
                 <span>Draw.io</span>
-              </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">03 / Certifications</p>
+          <h2 class="section-title">Verified credentials<span class="accent-dot">.</span></h2>
+        </div>
+
+        <div class="cert-grid">
+          <a
+            href="https://credentials.databricks.com/cb6a3e01-b900-4170-bb59-c4f336ac434f#gs.4czdc7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-panel cert-card reveal"
+          >
+            <div class="cert-mark">
+              <img src="icons/databricks.svg" alt="Databricks" class="cert-logo" loading="lazy" />
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+            <div class="cert-body">
+              <h3 class="cert-title">Databricks Certified Associate Developer for Apache Spark 3.0</h3>
+              <span class="cert-issuer">Databricks</span>
+            </div>
+            <span class="cert-link-label">
+              <span>Verify</span>
+              <svg width="14" height="14"><use href="#icon-external" /></svg>
+            </span>
+          </a>
 
-  <!-- Certifications Section -->
-  <section class="certifications collapsible-section" id="certifications" data-collapsible-section>
-    <div class="section-toggle-rail">
-      <div class="section-toggle-track">
-        <button
-          class="section-collapse-toggle"
-          type="button"
-          aria-controls="certificationsContent"
-          aria-expanded="true"
-          aria-label="Collapse Certifications section"
-          title="Collapse Certifications section"
-          data-collapsible-toggle
-          data-target="certificationsContent"
-          data-section-label="Certifications">
-          <svg class="section-collapse-icon" width="20" height="20"><use href="#icon-chevron"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Certifications</span>
-        <h2 class="section-title">Professional credentials<span class="dot">.</span></h2>
-      </div>
-      <div class="section-collapsible-content" id="certificationsContent" data-collapsible-content>
-        <div class="section-collapsible-inner">
-          <div class="cert-grid">
-            <a href="https://credentials.databricks.com/cb6a3e01-b900-4170-bb59-c4f336ac434f#gs.4czdc7" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
-              <div class="cert-icon">
-                <img src="icons/databricks.svg" alt="Databricks" class="cert-logo" />
-              </div>
-              <div class="cert-info">
-                <h3 class="cert-title">Databricks Certified Associate Developer for Apache Spark 3.0</h3>
-                <span class="cert-issuer">Databricks</span>
-              </div>
-              <div class="cert-verify">
-                <svg width="18" height="18"><use href="#icon-external"/></svg>
-                <span>Verify</span>
-              </div>
-            </a>
-            <a href="https://www.credly.com/badges/3b37df57-48da-4bc9-a047-87f4a11aecf6/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
-              <div class="cert-icon">
-                <i class="devicon-amazonwebservices-plain-wordmark colored cert-aws-icon"></i>
-              </div>
-              <div class="cert-info">
-                <h3 class="cert-title">AWS Certified Cloud Practitioner</h3>
-                <span class="cert-issuer">Amazon Web Services</span>
-              </div>
-              <div class="cert-verify">
-                <svg width="18" height="18"><use href="#icon-external"/></svg>
-                <span>Verify</span>
-              </div>
-            </a>
-            <a href="https://www.credly.com/badges/a1e40363-c2fb-45b3-881c-7e0fae2bbd9c/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
-              <div class="cert-icon">
-                <i class="devicon-amazonwebservices-plain-wordmark colored cert-aws-icon"></i>
-              </div>
-              <div class="cert-info">
-                <h3 class="cert-title">AWS Certified Solutions Architect Associate</h3>
-                <span class="cert-issuer">Amazon Web Services</span>
-              </div>
-              <div class="cert-verify">
-                <svg width="18" height="18"><use href="#icon-external"/></svg>
-                <span>Verify</span>
-              </div>
-            </a>
-            <a href="https://www.credly.com/badges/25ffb8ca-b0e8-4f13-8b8c-21acc1bd8841" target="_blank" rel="noopener noreferrer" class="cert-card reveal">
-              <div class="cert-icon">
-                <i class="devicon-amazonwebservices-plain-wordmark colored cert-aws-icon"></i>
-              </div>
-              <div class="cert-info">
-                <h3 class="cert-title">AWS Certified Data Engineer Associate</h3>
-                <span class="cert-issuer">Amazon Web Services</span>
-              </div>
-              <div class="cert-verify">
-                <svg width="18" height="18"><use href="#icon-external"/></svg>
-                <span>Verify</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+          <a
+            href="https://www.credly.com/badges/25ffb8ca-b0e8-4f13-8b8c-21acc1bd8841"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-panel cert-card reveal"
+          >
+            <div class="cert-mark">
+              <i class="devicon-amazonwebservices-plain-wordmark colored cert-aws-icon" aria-hidden="true"></i>
+            </div>
+            <div class="cert-body">
+              <h3 class="cert-title">AWS Certified Data Engineer Associate</h3>
+              <span class="cert-issuer">Amazon Web Services</span>
+            </div>
+            <span class="cert-link-label">
+              <span>Verify</span>
+              <svg width="14" height="14"><use href="#icon-external" /></svg>
+            </span>
+          </a>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <span class="footer-logo">OJ<span class="dot">.</span></span>
-        <p>&copy; 2026 Obin Joseph. All rights reserved.</p>
-        <div class="footer-links">
-          <a href="https://www.linkedin.com/in/obinjoseph/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg width="20" height="20"><use href="#icon-linkedin"/></svg>
+          <a
+            href="https://www.credly.com/badges/a1e40363-c2fb-45b3-881c-7e0fae2bbd9c/linked_in_profile"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-panel cert-card reveal"
+          >
+            <div class="cert-mark">
+              <i class="devicon-amazonwebservices-plain-wordmark colored cert-aws-icon" aria-hidden="true"></i>
+            </div>
+            <div class="cert-body">
+              <h3 class="cert-title">AWS Certified Solutions Architect Associate</h3>
+              <span class="cert-issuer">Amazon Web Services</span>
+            </div>
+            <span class="cert-link-label">
+              <span>Verify</span>
+              <svg width="14" height="14"><use href="#icon-external" /></svg>
+            </span>
+          </a>
+
+          <a
+            href="https://www.credly.com/badges/3b37df57-48da-4bc9-a047-87f4a11aecf6/linked_in_profile"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-panel cert-card reveal"
+          >
+            <div class="cert-mark">
+              <i class="devicon-amazonwebservices-plain-wordmark colored cert-aws-icon" aria-hidden="true"></i>
+            </div>
+            <div class="cert-body">
+              <h3 class="cert-title">AWS Certified Cloud Practitioner</h3>
+              <span class="cert-issuer">Amazon Web Services</span>
+            </div>
+            <span class="cert-link-label">
+              <span>Verify</span>
+              <svg width="14" height="14"><use href="#icon-external" /></svg>
+            </span>
           </a>
         </div>
       </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand">OJ<span class="accent-dot">.</span></span>
+        <span class="footer-copy">&copy; 2026 Obin Joseph</span>
+      </div>
+      <p class="footer-note">Click open space to feed the simulation</p>
+      <a
+        href="https://www.linkedin.com/in/obinjoseph/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-social"
+        aria-label="Obin Joseph on LinkedIn"
+      >
+        <svg width="18" height="18"><use href="#icon-linkedin" /></svg>
+      </a>
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <!-- Unobtrusive Corner Simulation Controls -->
+  <aside
+    id="physarum-controls"
+    class="sim-controls"
+    data-no-attractor
+    aria-label="Background simulation controls"
+  >
+    <button
+      type="button"
+      id="sim-toggle-play"
+      class="sim-btn"
+      aria-label="Pause simulation"
+      title="Pause simulation"
+    >
+      <svg width="13" height="13" id="sim-play-icon"><use href="#icon-pause" /></svg>
+      <span id="sim-play-label">Pause</span>
+    </button>
+
+    <button
+      type="button"
+      id="sim-palette-btn"
+      class="sim-btn"
+      aria-label="Switch color palette"
+      title="Switch color palette"
+    >
+      <span class="palette-swatch" id="sim-palette-swatch" aria-hidden="true"></span>
+      <span id="sim-palette-name">Bioluminescent</span>
+    </button>
+
+    <button
+      type="button"
+      id="sim-reset-btn"
+      class="sim-btn sim-btn-icon"
+      aria-label="Reset simulation"
+      title="Reset simulation"
+    >
+      <svg width="13" height="13"><use href="#icon-reset" /></svg>
+    </button>
+
+    <span class="sim-engine-badge" id="sim-engine-badge" title="Active rendering backend">Init</span>
+  </aside>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
