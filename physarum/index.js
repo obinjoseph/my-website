@@ -1,4 +1,4 @@
-import { PALETTES, SIM_PARAMS } from './config.js';
+import { PALETTES, SIM_PARAMS, resolvePaletteForTheme } from './config.js';
 
 const INTERACTIVE_SELECTOR =
   'a, button, input, select, textarea, label, summary, [role="button"], [data-no-attractor]';
@@ -14,6 +14,7 @@ export async function initPhysarum(canvas, callbacks = {}) {
   let currentCanvas = canvas;
   let backend = null;
   let paletteIndex = 0;
+  let currentTheme = callbacks.theme === 'light' ? 'light' : 'dark';
   let rafId = null;
   let simTime = 0;
   let lastFrameTime = performance.now();
@@ -35,7 +36,7 @@ export async function initPhysarum(canvas, callbacks = {}) {
   };
 
   function getActivePalette() {
-    return PALETTES[paletteIndex];
+    return resolvePaletteForTheme(PALETTES[paletteIndex], currentTheme);
   }
 
   function buildAttractorPayload() {
@@ -327,6 +328,18 @@ export async function initPhysarum(canvas, callbacks = {}) {
     return setPalette((paletteIndex + 1) % PALETTES.length);
   }
 
+  function setTheme(theme) {
+    const nextTheme = theme === 'light' ? 'light' : 'dark';
+    if (nextTheme === currentTheme) return getActivePalette();
+    currentTheme = nextTheme;
+    if (backend) {
+      backend.setPalette(getActivePalette());
+      backend.render();
+    }
+    emitState();
+    return getActivePalette();
+  }
+
   function reset() {
     clickAttractors.length = 0;
     nextClickSlot = 0;
@@ -363,6 +376,7 @@ export async function initPhysarum(canvas, callbacks = {}) {
     togglePlay,
     cyclePalette,
     setPalette,
+    setTheme,
     reset,
     getState,
     destroy,

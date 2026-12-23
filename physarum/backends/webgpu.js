@@ -303,9 +303,14 @@ fn fsMain(in: VsOut) -> @location(0) vec4<f32> {
   let toned = pow(intensity, 0.88);
   var col = mapPalette(toned);
 
-  // Subtle luminous boost on dense filament ridges.
+  // Subtle luminous boost in dark mode, or crisp ink deepening in light mode.
   let highlight = smoothstep(0.68, 1.0, toned);
-  col = col + u.palette[4].rgb * highlight * 0.22;
+  let bgLuma = dot(u.palette[0].rgb, vec3<f32>(0.299, 0.587, 0.114));
+  if (bgLuma > 0.5) {
+    col = mix(col, u.palette[4].rgb * 0.82, highlight * 0.28);
+  } else {
+    col = col + u.palette[4].rgb * highlight * 0.22;
+  }
 
   // Soft radial vignette so foreground glass reads crisply.
   let centered = (in.uv - vec2<f32>(0.5, 0.5)) * vec2<f32>(1.15, 1.0);

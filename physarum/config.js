@@ -45,7 +45,9 @@ export const PALETTES = [
     id: 'bioluminescent',
     name: 'Bioluminescent',
     accent: '#22d3ee',
+    accentLight: '#0284c7',
     swatch: 'linear-gradient(135deg, #00d4ff 0%, #9b30ff 48%, #ff2e97 78%, #ffbe3b 100%)',
+    swatchLight: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 42%, #7c3aed 74%, #be185d 100%)',
     stops: [
       [0.020, 0.031, 0.078, 0.00], // #050814 deep night
       [0.000, 0.831, 1.000, 0.24], // #00d4ff electric cyan
@@ -53,12 +55,21 @@ export const PALETTES = [
       [1.000, 0.180, 0.592, 0.78], // #ff2e97 luminous magenta
       [1.000, 0.745, 0.231, 1.00], // #ffbe3b warm amber/gold
     ],
+    lightStops: [
+      [0.957, 0.969, 0.984, 0.00], // #f4f7fb crisp paper
+      [0.720, 0.910, 0.980, 0.24], // soft sky cyan
+      [0.020, 0.580, 0.860, 0.54], // cerulean
+      [0.486, 0.227, 0.929, 0.78], // vivid violet
+      [0.745, 0.094, 0.365, 1.00], // deep magenta ink
+    ],
   },
   {
     id: 'solar-reef',
     name: 'Solar Reef',
     accent: '#34d399',
+    accentLight: '#047857',
     swatch: 'linear-gradient(135deg, #00f5a0 0%, #00d9f5 45%, #ff6b35 78%, #ffe66d 100%)',
+    swatchLight: 'linear-gradient(135deg, #34d399 0%, #0d9488 45%, #ea580c 78%, #9a3412 100%)',
     stops: [
       [0.020, 0.031, 0.078, 0.00], // #050814 deep night
       [0.000, 0.961, 0.627, 0.24], // #00f5a0 bioluminescent mint
@@ -66,12 +77,21 @@ export const PALETTES = [
       [1.000, 0.420, 0.208, 0.80], // #ff6b35 coral flame
       [1.000, 0.902, 0.427, 1.00], // #ffe66d sunlit gold
     ],
+    lightStops: [
+      [0.957, 0.969, 0.984, 0.00], // #f4f7fb crisp paper
+      [0.730, 0.950, 0.880, 0.24], // soft mint mist
+      [0.055, 0.647, 0.620, 0.54], // ocean teal
+      [0.918, 0.345, 0.047, 0.80], // reef coral
+      [0.680, 0.220, 0.060, 1.00], // deep terracotta
+    ],
   },
   {
     id: 'hypernova',
     name: 'Hypernova',
     accent: '#fb7185',
+    accentLight: '#e11d48',
     swatch: 'linear-gradient(135deg, #2563eb 0%, #f43f5e 48%, #fb923c 78%, #fef08a 100%)',
+    swatchLight: 'linear-gradient(135deg, #60a5fa 0%, #2563eb 42%, #e11d48 76%, #c2410c 100%)',
     stops: [
       [0.020, 0.031, 0.078, 0.00], // #050814 deep night
       [0.145, 0.388, 0.922, 0.24], // #2563eb cobalt electric
@@ -79,8 +99,28 @@ export const PALETTES = [
       [0.984, 0.573, 0.235, 0.80], // #fb923c molten tangerine
       [0.996, 0.941, 0.541, 1.00], // #fef08a incandescent gold
     ],
+    lightStops: [
+      [0.957, 0.969, 0.984, 0.00], // #f4f7fb crisp paper
+      [0.790, 0.860, 0.990, 0.24], // soft cobalt wash
+      [0.145, 0.388, 0.922, 0.56], // royal cobalt
+      [0.882, 0.114, 0.282, 0.80], // vivid crimson
+      [0.761, 0.255, 0.047, 1.00], // deep ember
+    ],
   },
 ];
+
+export function resolvePaletteForTheme(palette, theme) {
+  const isLight = theme === 'light';
+  return {
+    id: palette.id,
+    name: palette.name,
+    accent: isLight ? palette.accentLight : palette.accent,
+    accentLight: palette.accentLight,
+    accentDark: palette.accent,
+    swatch: isLight ? palette.swatchLight : palette.swatch,
+    stops: isLight ? palette.lightStops : palette.stops,
+  };
+}
 
 export function computeSimDimensions(viewWidth, viewHeight, dpr, budget) {
   const safeW = Math.max(1, Math.round(viewWidth * dpr));
