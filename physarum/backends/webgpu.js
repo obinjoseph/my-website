@@ -136,9 +136,9 @@ fn agentMain(@builtin(global_invocation_id) gid: vec3<u32>) {
       if (distSq > 4.0 && distSq < rSq) {
         let dist = sqrt(distSq);
         let falloff = 1.0 - dist / attr.w;
-        let pull = attr.z * falloff * falloff;
+        let pull = attr.z * pow(falloff, 1.5);
         let targetAngle = atan2(dy, dx);
-        angle = angle + wrapAngleDelta(targetAngle, angle) * clamp(pull * 0.18, 0.0, 0.42);
+        angle = angle + wrapAngleDelta(targetAngle, angle) * clamp(pull * 0.22, 0.0, 0.52);
       }
     }
   }

@@ -95,9 +95,9 @@ void main() {
       if (d2 > 4.0 && d2 < r2) {
         float dist = sqrt(d2);
         float falloff = 1.0 - dist / attr.w;
-        float pull = attr.z * falloff * falloff;
+        float pull = attr.z * pow(falloff, 1.5);
         float targetAngle = atan(delta.y, delta.x);
-        angle += wrapAngleDelta(targetAngle, angle) * clamp(pull * 0.18, 0.0, 0.42);
+        angle += wrapAngleDelta(targetAngle, angle) * clamp(pull * 0.22, 0.0, 0.52);
       }
     }
   }

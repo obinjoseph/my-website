@@ -409,18 +409,6 @@ ul {
   background: rgba(255, 255, 255, 0.1);
 }
 
-.hero-hint {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: rgba(226, 232, 240, 0.78);
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(5, 8, 20, 0.52);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
 /* ============================================================
    Shared Section Layout
    ============================================================ */
