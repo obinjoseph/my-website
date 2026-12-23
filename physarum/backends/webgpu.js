@@ -71,8 +71,8 @@ fn sense(x: f32, y: f32, angle: f32, dist: f32, w: i32, h: i32) -> f32 {
   ) / 6.0;
 }
 
-fn wrapAngleDelta(target: f32, current: f32) -> f32 {
-  var d = (target - current) % 6.2831853;
+fn wrapAngleDelta(desired: f32, current: f32) -> f32 {
+  var d = (desired - current) % 6.2831853;
   if (d > 3.14159265) {
     d = d - 6.2831853;
   } else if (d < -3.14159265) {
