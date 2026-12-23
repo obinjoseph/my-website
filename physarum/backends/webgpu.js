@@ -336,8 +336,8 @@ export async function createWebGPUBackend(canvas, options = {}) {
 
   let activePalette = options.palette;
   let dpr = Math.min(window.devicePixelRatio || 1, SIM_PARAMS.maxDpr);
-  let viewWidth = window.innerWidth;
-  let viewHeight = window.innerHeight;
+  let viewWidth = canvas.clientWidth || window.innerWidth;
+  let viewHeight = canvas.clientHeight || window.innerHeight;
   let dims = computeSimDimensions(viewWidth, viewHeight, dpr, budget);
   let agentCount = getAgentCount(budget, viewWidth);
   let readIndex = 0;

@@ -193,13 +193,22 @@ export async function initPhysarum(canvas, callbacks = {}) {
     return initWebGL2(currentCanvas);
   }
 
+  function getCanvasSize() {
+    return {
+      width: currentCanvas.clientWidth || window.innerWidth || 1,
+      height: currentCanvas.clientHeight || window.innerHeight || 1,
+    };
+  }
+
+  let { width: lastWidth, height: lastHeight } = getCanvasSize();
+  let lastDpr = Math.min(window.devicePixelRatio || 1, SIM_PARAMS.maxDpr);
+
   // Event handlers on window so foreground navigation and buttons remain unobstructed.
   function onPointerDown(e) {
     if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
     if (e.target instanceof Element && e.target.closest(INTERACTIVE_SELECTOR)) return;
 
-    const w = window.innerWidth || 1;
-    const h = window.innerHeight || 1;
+    const { width: w, height: h } = getCanvasSize();
     clickAttractors[nextClickSlot] = {
       nx: Math.min(1, Math.max(0, e.clientX / w)),
       ny: Math.min(1, Math.max(0, e.clientY / h)),
@@ -215,8 +224,7 @@ export async function initPhysarum(canvas, callbacks = {}) {
   }
 
   function onPointerMove(e) {
-    const w = window.innerWidth || 1;
-    const h = window.innerHeight || 1;
+    const { width: w, height: h } = getCanvasSize();
     cursor.nx = Math.min(1, Math.max(0, e.clientX / w));
     cursor.ny = Math.min(1, Math.max(0, e.clientY / h));
     cursor.activity = 1.0;
@@ -239,8 +247,27 @@ export async function initPhysarum(canvas, callbacks = {}) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (destroyed || !backend) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, SIM_PARAMS.maxDpr);
-      backend.resize(window.innerWidth, window.innerHeight, dpr);
+      const { width: nextW, height: nextH } = getCanvasSize();
+      const nextDpr = Math.min(window.devicePixelRatio || 1, SIM_PARAMS.maxDpr);
+
+      // Ignore no-op resizes and mobile browser address-bar height jitter on scroll.
+      if (nextW === lastWidth && nextH === lastHeight && nextDpr === lastDpr) return;
+      const isTouchOrNarrow =
+        nextW < 1024 || window.matchMedia('(pointer: coarse)').matches;
+      if (
+        isTouchOrNarrow &&
+        nextW === lastWidth &&
+        nextDpr === lastDpr &&
+        Math.abs(nextH - lastHeight) < 200
+      ) {
+        return;
+      }
+
+      lastWidth = nextW;
+      lastHeight = nextH;
+      lastDpr = nextDpr;
+
+      backend.resize(nextW, nextH, nextDpr);
       runWarmup(reducedMotion ? SIM_PARAMS.reducedMotionSteps : 10);
       emitState();
     }, 180);
