@@ -239,7 +239,12 @@ void main() {
   vec3 col = mapPalette(toned);
 
   float highlight = smoothstep(0.68, 1.0, toned);
-  col += u_palette[4].rgb * highlight * 0.22;
+  float bgLuma = dot(u_palette[0].rgb, vec3(0.299, 0.587, 0.114));
+  if (bgLuma > 0.5) {
+    col = mix(col, u_palette[4].rgb * 0.82, highlight * 0.28);
+  } else {
+    col += u_palette[4].rgb * highlight * 0.22;
+  }
 
   vec2 centered = (v_uv - vec2(0.5)) * vec2(1.15, 1.0);
   float vig = 1.0 - smoothstep(0.35, 1.05, length(centered)) * 0.28;

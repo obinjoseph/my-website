@@ -101,7 +101,101 @@ function setupScrollReveal() {
   els.forEach((el) => observer.observe(el));
 }
 
-async function setupPhysarumControls() {
+const THEME_STORAGE_KEY = 'color-scheme';
+const THEME_COLORS = {
+  light: '#f4f7fb',
+  dark: '#050814',
+};
+
+function setupTheme() {
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const toggleBtn = document.getElementById('themeToggle');
+  const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+  const listeners = new Set();
+
+  function getSystemTheme() {
+    return darkMedia.matches ? 'dark' : 'light';
+  }
+
+  function readStoredTheme() {
+    try {
+      const value = localStorage.getItem(THEME_STORAGE_KEY);
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeStoredTheme(value) {
+    try {
+      if (value === 'light' || value === 'dark') {
+        localStorage.setItem(THEME_STORAGE_KEY, value);
+      } else {
+        localStorage.removeItem(THEME_STORAGE_KEY);
+      }
+    } catch {
+      // Storage may be blocked; keep in-memory override on <meta>.
+    }
+  }
+
+  function getCurrentOverride() {
+    const content = colorSchemeMeta?.content;
+    return content === 'light' || content === 'dark' ? content : null;
+  }
+
+  function getResolvedTheme() {
+    return getCurrentOverride() ?? getSystemTheme();
+  }
+
+  function applyOverride(override) {
+    if (colorSchemeMeta) {
+      colorSchemeMeta.content = override ?? 'light dark';
+    }
+    const resolved = override ?? getSystemTheme();
+    if (themeColorMeta) {
+      themeColorMeta.content = THEME_COLORS[resolved];
+    }
+    if (toggleBtn) {
+      toggleBtn.title = resolved === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    }
+    for (const listener of listeners) {
+      listener(resolved);
+    }
+    return resolved;
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const system = getSystemTheme();
+    const target = getResolvedTheme() === 'dark' ? 'light' : 'dark';
+    const nextOverride = target !== system ? target : null;
+    writeStoredTheme(nextOverride);
+    applyOverride(nextOverride);
+  });
+
+  darkMedia.addEventListener('change', () => {
+    // Keep any explicit stored override; only re-resolve when following system or updating meta/canvas.
+    applyOverride(getCurrentOverride());
+  });
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === THEME_STORAGE_KEY || e.key === null) {
+      applyOverride(readStoredTheme());
+    }
+  });
+
+  applyOverride(readStoredTheme() ?? getCurrentOverride());
+
+  return {
+    getResolvedTheme,
+    onChange(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+  };
+}
+
+async function setupPhysarumControls(themeController) {
   const canvas = document.getElementById('physarum-canvas');
   if (!canvas) return;
 
@@ -132,7 +226,8 @@ async function setupPhysarumControls() {
     }
 
     if (state.palette) {
-      document.documentElement.style.setProperty('--accent', state.palette.accent);
+      document.documentElement.style.setProperty('--accent-light', state.palette.accentLight);
+      document.documentElement.style.setProperty('--accent-dark', state.palette.accentDark);
       if (paletteSwatch) {
         paletteSwatch.style.background = state.palette.swatch;
       }
@@ -143,8 +238,11 @@ async function setupPhysarumControls() {
   }
 
   const controller = await initPhysarum(canvas, {
+    theme: themeController.getResolvedTheme(),
     onStateChange: syncUI,
   });
+
+  themeController.onChange((theme) => controller.setTheme(theme));
 
   playBtn?.addEventListener('click', () => controller.togglePlay());
   paletteBtn?.addEventListener('click', () => controller.cyclePalette());
@@ -152,10 +250,11 @@ async function setupPhysarumControls() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const themeController = setupTheme();
   updateYearsOfExperience();
   setupNavigation();
   setupScrollReveal();
-  setupPhysarumControls().catch((err) => {
+  setupPhysarumControls(themeController).catch((err) => {
     console.warn('Physarum initialization error:', err);
   });
 });
